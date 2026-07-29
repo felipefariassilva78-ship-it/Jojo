@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Personagens - JOJO'S BIZARRE ADVENTURE</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Kameron:wght@400..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <nav class="navbar">
+            <a href="{{ url_for('index') }}" class="brand">JO<span>JO</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Início</a></li>
+                <li><a href="{{ url_for('partes') }}">Partes</a></li>
+                <li><a href="{{ url_for('stands') }}">Stands</a></li>
+                <li><a href="{{ url_for('personagens') }}" class="active">Personagens</a></li>
+                <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero" style="padding-bottom:40px">
+            <div class="eyebrow">A Família Joestar</div>
+            <h1><span>Personagens</span></h1>
+            <p class="lead">Os protagonistas e vilões que marcaram cada geração da saga Joestar.</p>
+        </div>
+
+        <div class="section" style="border-top:none; padding-top:0">
+            <div class="section-label">Protagonistas</div>
+            <h2>Os Heróis Joestar</h2>
+            <div class="chars-grid">
+                {% for char in personagens %}
+                <div class="char-card">
+                    {% if char.img %}
+                    <img src="{{ char.img }}" alt="{{ char.nome }}" class="char-img" loading="lazy">
+                    {% else %}
+                    <div class="char-avatar">{{ char.iniciais }}</div>
+                    {% endif %}
+                    <div class="char-name">{{ char.nome }}</div>
+                    <div class="char-role">{{ char.papel }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Vilões</div>
+            <h2>Os Grandes Antagonistas</h2>
+            <div class="chars-grid">
+                {% for vilao in viloes %}
+                <div class="char-card">
+                    {% if vilao.img %}
+                    <img src="{{ vilao.img }}" alt="{{ vilao.nome }}" class="char-img" loading="lazy">
+                    {% else %}
+                    <div class="char-avatar" style="border-color: var(--magenta);">{{ vilao.iniciais }}</div>
+                    {% endif %}
+                    <div class="char-name">{{ vilao.nome }}</div>
+                    <div class="char-role">{{ vilao.papel }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>JoJo Fan Site • Feito por Felps</p>
+        </footer>
+    </body>
+</html>

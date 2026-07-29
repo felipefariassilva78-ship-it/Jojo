@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Partes - JOJO'S BIZARRE ADVENTURE</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Kameron:wght@400..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <nav class="navbar">
+            <a href="{{ url_for('index') }}" class="brand">JO<span>JO</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Início</a></li>
+                <li><a href="{{ url_for('partes') }}" class="active">Partes</a></li>
+                <li><a href="{{ url_for('stands') }}">Stands</a></li>
+                <li><a href="{{ url_for('personagens') }}">Personagens</a></li>
+                <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero" style="padding-bottom:40px">
+            <div class="eyebrow">A Saga Completa</div>
+            <h1>As <span>8 Partes</span></h1>
+            <p class="lead">Cada parte é uma história própria, com novo protagonista, cenário e tom. Escolha uma para conhecer.</p>
+        </div>
+
+        <div class="section" style="border-top:none; padding-top:0">
+            <div class="parts-grid">
+                <a href="{{ url_for('parte', numero=1) }}" class="part-card">
+                    <span class="part-num">01</span>
+                    <span class="part-title">Phantom Blood</span>
+                    <span class="part-sub">Jonathan Joestar • 1880</span>
+                </a>
+                <a href="{{ url_for('parte', numero=2) }}" class="part-card">
+                    <span class="part-num">02</span>
+                    <span class="part-title">Battle Tendency</span>
+                    <span class="part-sub">Joseph Joestar • 1938</span>
+                </a>
+                <a href="{{ url_for('parte', numero=3) }}" class="part-card">
+                    <span class="part-num">03</span>
+                    <span class="part-title">Stardust Crusaders</span>
+                    <span class="part-sub">Jotaro Kujo • 1989</span>
+                </a>
+                <a href="{{ url_for('parte', numero=4) }}" class="part-card">
+                    <span class="part-num">04</span>
+                    <span class="part-title">Diamond is Unbreakable</span>
+                    <span class="part-sub">Josuke Higashikata • 1999</span>
+                </a>
+                <a href="{{ url_for('parte', numero=5) }}" class="part-card">
+                    <span class="part-num">05</span>
+                    <span class="part-title">Vento Aureo</span>
+                    <span class="part-sub">Giorno Giovanna • 2001</span>
+                </a>
+                <a href="{{ url_for('parte', numero=6) }}" class="part-card">
+                    <span class="part-num">06</span>
+                    <span class="part-title">Stone Ocean</span>
+                    <span class="part-sub">Jolyne Cujoh • 2011</span>
+                </a>
+                <a href="{{ url_for('parte', numero=7) }}" class="part-card">
+                    <span class="part-num">07</span>
+                    <span class="part-title">Steel Ball Run</span>
+                    <span class="part-sub">Johnny Joestar • 1890</span>
+                </a>
+                <a href="{{ url_for('parte', numero=8) }}" class="part-card">
+                    <span class="part-num">08</span>
+                    <span class="part-title">Jojolion</span>
+                    <span class="part-sub">Josuke (Gappy) • 2011</span>
+                </a>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>JoJo Fan Site • Feito por Felps</p>
+        </footer>
+    </body>
+</html>

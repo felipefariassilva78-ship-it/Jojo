@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Stands - JOJO'S BIZARRE ADVENTURE</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Kameron:wght@400..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <nav class="navbar">
+            <a href="{{ url_for('index') }}" class="brand">JO<span>JO</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Início</a></li>
+                <li><a href="{{ url_for('partes') }}">Partes</a></li>
+                <li><a href="{{ url_for('stands') }}" class="active">Stands</a></li>
+                <li><a href="{{ url_for('personagens') }}">Personagens</a></li>
+                <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero" style="padding-bottom:40px">
+            <div class="eyebrow">Poderes & Habilidades</div>
+            <h1>Os <span>Stands</span></h1>
+            <p class="lead">Manifestações físicas da energia vital de um usuário, introduzidos na Parte 3. Cada Stand é único e reflete a personalidade de quem o possui.</p>
+        </div>
+
+        <div class="section" style="border-top:none; padding-top:0">
+            <div class="section-label">O que são?</div>
+            <h2>Definição</h2>
+            <p>Stands são entidades sobrenaturais que aparecem ao lado de seus usuários, geralmente com forma humanoide. Eles possuem habilidades próprias — desde força física até manipulação de tempo, espaço, elementos e conceitos abstratos. A maioria não pode ser vista por quem não possui um Stand.</p>
+            <p>Os nomes dos Stands quase sempre fazem referência à música real, como bandas de rock, canções e álbuns — uma marca registrada de Hirohiko Araki.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Galeria</div>
+            <h2>Stands icônicos</h2>
+            <div class="stands-list">
+                {% for stand in stands %}
+                <div class="stand-item">
+                    <span class="stand-num">{{ "%02d" | format(stand.num) }}</span>
+                    <div>
+                        <div class="stand-name">{{ stand.nome }}</div>
+                        <div class="stand-user">Usuário: {{ stand.usuario }}</div>
+                    </div>
+                    <span class="stand-power">{{ stand.poder }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>JoJo Fan Site • Feito por Felps</p>
+        </footer>
+    </body>
+</html>

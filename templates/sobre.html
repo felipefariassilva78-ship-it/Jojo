@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Sobre - JOJO'S BIZARRE ADVENTURE</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Kameron:wght@400..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <nav class="navbar">
+            <a href="{{ url_for('index') }}" class="brand">JO<span>JO</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Início</a></li>
+                <li><a href="{{ url_for('partes') }}">Partes</a></li>
+                <li><a href="{{ url_for('stands') }}">Stands</a></li>
+                <li><a href="{{ url_for('personagens') }}">Personagens</a></li>
+                <li><a href="{{ url_for('sobre') }}" class="active">Sobre</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero" style="padding-bottom:40px">
+            <div class="eyebrow">O Criador</div>
+            <h1>Hirohiko <span>Araki</span></h1>
+            <p class="lead">O mangaká por trás de uma das obras mais influentes e duradouras da história dos quadrinhos japoneses.</p>
+        </div>
+
+        <div class="section" style="border-top:none; padding-top:0">
+            <div class="section-label">Biografia</div>
+            <h2>Quem é Araki?</h2>
+            <p>Nascido em 7 de junho de 1960 em Sendai, Japão, Hirohiko Araki é um dos mangakás mais respeitados do mundo. Começou a desenhar ainda jovem, influenciado por obras de Paul Gauguin e pelo mangá Ashita no Joe.</p>
+            <p>Em 1987, estreou na revista Weekly Shonen Jump com JoJo's Bizarre Adventure, que se tornaria sua obra-prima e uma das séries mais longas da história do mangá, com mais de 35 anos de publicação contínua.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Estilo</div>
+            <h2>Estilo Artístico</h2>
+            <p>O traço de Araki é inconfundível: figuras esguias e elegantes, poses dramáticas inspiradas na alta costura, uso ousado de cores e composições que lembram esculturas clássicas. Seu estilo evoluiu muito ao longo das décadas, passando de um traço mais musculoso para algo mais refinado e estilizado.</p>
+            <p>Araki é um declarado fã de música ocidental, especialmente rock e pop, o que explica as inúmeras referências musicais presentes nos nomes de personagens e Stands — como Dio, Vanilla Ice, Killer Queen e Gold Experience.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Reconhecimento</div>
+            <h2>Legado</h2>
+            <p>JoJo's Bizarre Adventure já vendeu mais de 120 milhões de cópias no mundo todo e influenciou incontáveis artistas, animadores e game designers. O Louvre, em Paris, já expôs obras de Araki, e suas criações apareceram em colaborações com marcas como Gucci.</p>
+            <p>A série ganhou adaptações para anime, jogos de luta, live-action e se tornou um pilar da cultura pop global, com uma base de fãs apaixonada em todos os continentes.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Dados Rápidos</div>
+            <h2>Ficha do Autor</h2>
+            <div class="parte-meta" style="border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:20px 0;">
+                <span><strong>Nome:</strong> Hirohiko Araki</span>
+                <span><strong>Nascimento:</strong> 07/06/1960</span>
+                <span><strong>Origem:</strong> Sendai, Japão</span>
+                <span><strong>Obra principal:</strong> JoJo's Bizarre Adventure</span>
+                <span><strong>Estreia:</strong> 1987</span>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>JoJo Fan Site • Feito por Felps</p>
+        </footer>
+    </body>
+</html>

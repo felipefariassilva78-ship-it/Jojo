@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>JOJO'S BIZARRE ADVENTURE</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Kameron:wght@400..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <nav class="navbar">
+            <a href="{{ url_for('index') }}" class="brand">JO<span>JO</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}" class="active">Início</a></li>
+                <li><a href="{{ url_for('partes') }}">Partes</a></li>
+                <li><a href="{{ url_for('stands') }}">Stands</a></li>
+                <li><a href="{{ url_for('personagens') }}">Personagens</a></li>
+                <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero">
+            <div class="eyebrow">Mangá & Anime • Hirohiko Araki</div>
+            <h1>JOJO'S <span>BIZARRE</span> ADVENTURE</h1>
+            <p class="lead">Uma saga que atravessa gerações da família Joestar, com batalhas estratégicas, Stands icônicos e um estilo artístico inconfundível.</p>
+            <a href="{{ url_for('partes') }}"><button>Explorar partes</button></a>
+        </div>
+
+        <div class="section">
+            <div class="section-label">A Obra</div>
+            <h2>O que é JoJo's?</h2>
+            <p>JoJo's Bizarre Adventure é uma série de mangá e anime criada por Hirohiko Araki em 1987. A história acompanha diferentes membros da família Joestar ao longo de várias gerações, cada um enfrentando inimigos poderosos usando habilidades únicas, como Hamon e os famosos Stands.</p>
+            <p>A obra é conhecida por seu estilo artístico marcante, poses icônicas, batalhas estratégicas, referências à música e personagens carismáticos. Cada parte apresenta um novo protagonista, cenário e tom, mantendo a série sempre fresca após mais de 35 anos.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Comece por aqui</div>
+            <h2>As 8 Partes</h2>
+            <p>Cada parte é uma história própria, com novo protagonista da linhagem Joestar. Conheça todas:</p>
+            <div class="parts-grid">
+                <a href="{{ url_for('parte', numero=1) }}" class="part-card">
+                    <span class="part-num">01</span>
+                    <span class="part-title">Phantom Blood</span>
+                    <span class="part-sub">Jonathan Joestar</span>
+                </a>
+                <a href="{{ url_for('parte', numero=2) }}" class="part-card">
+                    <span class="part-num">02</span>
+                    <span class="part-title">Battle Tendency</span>
+                    <span class="part-sub">Joseph Joestar</span>
+                </a>
+                <a href="{{ url_for('parte', numero=3) }}" class="part-card">
+                    <span class="part-num">03</span>
+                    <span class="part-title">Stardust Crusaders</span>
+                    <span class="part-sub">Jotaro Kujo</span>
+                </a>
+                <a href="{{ url_for('parte', numero=4) }}" class="part-card">
+                    <span class="part-num">04</span>
+                    <span class="part-title">Diamond is Unbreakable</span>
+                    <span class="part-sub">Josuke Higashikata</span>
+                </a>
+            </div>
+            <p style="margin-top:32px"><a href="{{ url_for('partes') }}" class="btn btn-outline">Ver todas as partes &rarr;</a></p>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Curiosidades</div>
+            <h2>Você sabia?</h2>
+            <p><strong>Referências musicais:</strong> quase todos os Stands têm nomes de bandas ou músicas reais — como Star Platinum, Crazy Diamond e Gold Experience.</p>
+            <p><strong>Poses icônicas:</strong> as poses dos personagens se tornaram um fenômeno da cultura pop, reproduzidas por fãs do mundo todo.</p>
+            <p><strong>Linha do tempo:</strong> a história vai de 1880, na Inglaterra vitoriana, até tempos modernos, passando por EUA, Itália, Japão e Egito.</p>
+        </div>
+
+        <footer class="footer">
+            <p>JoJo Fan Site • Feito por Felps</p>
+        </footer>
+    </body>
+</html>

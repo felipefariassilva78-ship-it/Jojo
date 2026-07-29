@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{{ parte.titulo }} - JOJO'S BIZARRE ADVENTURE</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Kameron:wght@400..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <nav class="navbar">
+            <a href="{{ url_for('index') }}" class="brand">JO<span>JO</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Início</a></li>
+                <li><a href="{{ url_for('partes') }}" class="active">Partes</a></li>
+                <li><a href="{{ url_for('stands') }}">Stands</a></li>
+                <li><a href="{{ url_for('personagens') }}">Personagens</a></li>
+                <li><a href="{{ url_for('sobre') }}">Sobre</a></li>
+            </ul>
+        </nav>
+
+        <div class="parte-detail">
+            <a href="{{ url_for('partes') }}" class="back-link">&larr; Todas as partes</a>
+            <span class="parte-badge">Parte {{ parte.numero }}</span>
+            <h1>{{ parte.titulo }}</h1>
+            <div class="parte-meta">
+                <span><strong>Protagonista:</strong> {{ parte.protagonista }}</span>
+                <span><strong>Ano:</strong> {{ parte.ano }}</span>
+            </div>
+            <div class="parte-descricao">
+                <p>{{ parte.descricao }}</p>
+            </div>
+            <div class="parte-nav">
+                {% if parte.numero > 1 %}
+                <a href="{{ url_for('parte', numero=parte.numero-1) }}" class="nav-btn">&larr; Anterior</a>
+                {% else %}
+                <span></span>
+                {% endif %}
+                {% if parte.numero < 8 %}
+                <a href="{{ url_for('parte', numero=parte.numero+1) }}" class="nav-btn">Próxima &rarr;</a>
+                {% else %}
+                <span></span>
+                {% endif %}
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>JoJo Fan Site • Feito por Felps</p>
+        </footer>
+    </body>
+</html>
